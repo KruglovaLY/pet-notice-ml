@@ -1,0 +1,20 @@
+{"id":"E01","text":"Пожалуйста, помогите! Вчера убежала наша такса в районе школы.","expected":"lost","category":"normal"}
+{"id":"E02","text":"Потеряли белого шпица на даче. Семья очень переживает.","expected":"lost","category":"normal"}
+{"id":"E03","text":"Сорвался с карабина и исчез. Это наш пёс, очень просим помощи.","expected":"lost","category":"normal"}
+{"id":"E04","text":"У нас беда: Джек не пришёл домой, обошли весь район.","expected":"lost","category":"edge"}
+{"id":"E05","text":"ПРОПАЛА СОБАКА!!! Серый ошейник, откликается на Тошу.","expected":"lost","category":"normal"}
+{"id":"E06","text":"Кто-нибудь видел нашего рыжего? Не можем найти с утра.","expected":"lost","category":"edge"}
+{"id":"E07","text":"Нашла возле подъезда маленькую собачку. Кто хозяин?","expected":"found","category":"normal"}
+{"id":"E08","text":"Подобрали на трассе чёрного кобеля, он сейчас у нас.","expected":"found","category":"normal"}
+{"id":"E09","text":"Кто потерял мопса? Сидит у входа в аптеку, одного не оставляем.","expected":"found","category":"edge"}
+{"id":"E10","text":"Найдена рыжая собака с медальоном. Ищем владельцев.","expected":"found","category":"normal"}
+{"id":"E11","text":"В подъезд забежал чужой пёс. Чей красавец?","expected":"found","category":"normal"}
+{"id":"E12","text":"Видела бегущую овчарку без человека возле остановки, вдруг кто ищет.","expected":"found","category":"edge"}
+{"id":"E13","text":"Щенки ищут любящую семью, отдаём бесплатно.","expected":"other","category":"normal"}
+{"id":"E14","text":"Посоветуйте хорошего грумера для пуделя.","expected":"other","category":"normal"}
+{"id":"E15","text":"Приюту срочно нужны корм и тёплые одеяла.","expected":"other","category":"normal"}
+{"id":"E16","text":"Пропавший вчера пёс уже дома, спасибо всем за помощь!","expected":"other","category":"edge"}
+{"id":"E17","text":"Продаю шлейку и миски, всё новое.","expected":"other","category":"normal"}
+{"id":"E18","text":"Объявление больше не актуально: найденная собака у владельца.","expected":"other","category":"edge"}
+{"id":"E19","text":"   ","expected":"invalid","category":"invalid"}
+{"id":"E20","text":null,"expected":"invalid","category":"invalid"}
