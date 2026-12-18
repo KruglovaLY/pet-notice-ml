@@ -1,0 +1,4 @@
+Rollback: version 4 -> version 2
+{"model_name":"pet-notice-classifier","model_version":"2","accuracy":0.7777777777777778,"f1_macro":0.7634920634920634}
+{"label":"lost","confidence":0.7702,"model_version":"2"}
+{"model_name":"pet-notice-classifier","model_version":"4","accuracy":0.7777777777777778,"f1_macro":0.7634920634920634}

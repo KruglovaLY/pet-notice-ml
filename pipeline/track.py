@@ -1,4 +1,6 @@
 import json
+import os
+import platform
 import subprocess
 from pathlib import Path
 
@@ -12,7 +14,7 @@ from pipeline.validate import gate
 
 ROOT = Path(__file__).resolve().parents[1]
 
-mlflow.set_tracking_uri("http://127.0.0.1:5001")
+mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "http://127.0.0.1:5001"))
 mlflow.set_experiment("pet-notice-classification")
 
 commit = subprocess.check_output(
@@ -35,6 +37,12 @@ for version in ["baseline", "candidate"]:
 
         mlflow.log_params({
             "model_type": version,
+            "python_version": platform.python_version(),
+            "preprocessing": str(model.named_steps["features"]),
+            "classifier_params": json.dumps(
+                model.named_steps["classifier"].get_params(),
+                default=str
+            ),
             "classifier": type(model.named_steps["classifier"]).__name__,
             "seed": report["seed"],
             "train_sha256": report["train_sha256"],
@@ -55,6 +63,12 @@ for version in ["baseline", "candidate"]:
             "quality_gate",
             "PASS" if gate(report) else "FAIL"
         )
+
+        mlflow.set_tags({
+            "git_commit": commit,
+            "eval_sha256": report["eval_sha256"],
+            "train_sha256": report["train_sha256"]
+        })
 
         mlflow.log_artifact(str(report_path))
 

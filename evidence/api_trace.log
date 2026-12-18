@@ -1,0 +1,8 @@
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     {"event": "prediction_request", "result": {"label": "lost", "input_chars": 30}, "request_id": "4ca33538-0752-4faa-9b6c-40019d3a07d5", "status": 200, "latency_ms": 6.5, "model_version": "4"}
+INFO:     {"event": "prediction_request", "result": {"label": "found", "input_chars": 26}, "request_id": "3249942b-f295-4acb-adaf-3f3406ed028e", "status": 200, "latency_ms": 4.44, "model_version": "4"}
+INFO:     {"event": "prediction_request", "result": {"label": "other", "input_chars": 31}, "request_id": "a5e17dd1-6f04-4383-b886-3b9b52f4c3c3", "status": 200, "latency_ms": 3.29, "model_version": "4"}
+INFO:     {"event": "prediction_request", "result": null, "request_id": "76bee16f-bb15-4a21-bfe2-0a4959d04588", "status": 422, "latency_ms": 0.28, "model_version": "4"}

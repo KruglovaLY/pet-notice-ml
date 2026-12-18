@@ -1,0 +1,5 @@
+200 {'request_id': '4ca33538-0752-4faa-9b6c-40019d3a07d5', 'label': 'lost', 'confidence': 0.7702, 'model_version': '4'}
+200 {'request_id': '3249942b-f295-4acb-adaf-3f3406ed028e', 'label': 'found', 'confidence': 0.6602, 'model_version': '4'}
+200 {'request_id': 'a5e17dd1-6f04-4383-b886-3b9b52f4c3c3', 'label': 'other', 'confidence': 0.8576, 'model_version': '4'}
+422 {'detail': 'Invalid input'}
+METRICS: {'requests_total': 4, 'errors_total': 1, 'server_errors_total': 0, 'error_rate': 0.25, 'latency_p95_ms': 6.5}

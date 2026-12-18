@@ -5,5 +5,5 @@
   "accuracy": 0.7777777777777778,
   "f1_macro": 0.7634920634920634,
   "model_path": "artifacts/releases/v4/model.joblib",
-  "model_sha256": "3ce0d23068d3adc5d1632be411fd3131127ee875e2fab263c7545c0dbec5ac0b"
+  "model_sha256": "15c4bfc480923c4a51b2f6f11f33b85be849ce2ee4b7de5dfe963d297a45691c"
 }

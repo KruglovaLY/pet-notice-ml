@@ -1,4 +1,5 @@
 import hashlib
+import os
 import json
 import logging
 import time
@@ -22,7 +23,7 @@ logger = logging.getLogger("uvicorn.error")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     release = json.loads(
-        (ROOT / "artifacts/release.json")
+        (ROOT / os.getenv("PET_ML_RELEASE_PATH", "artifacts/release.json"))
         .read_text(encoding="utf-8")
     )
 
@@ -61,7 +62,7 @@ class PredictionRequest(BaseModel):
 
     text: str = Field(
         min_length=1,
-        max_length=2000,
+        max_length=int(os.getenv("PET_ML_MAX_TEXT_LENGTH", "2000")),
         strict=True
     )
 
@@ -85,6 +86,7 @@ async def validation_error(request, exc):
 async def monitoring(request: Request, call_next):
     started = time.perf_counter()
     request_id = str(uuid.uuid4())
+    request.state.request_id = request_id
     status = 500
 
     try:
@@ -103,6 +105,7 @@ async def monitoring(request: Request, call_next):
 
             logger.info(json.dumps({
                 "event": "prediction_request",
+                "result": getattr(request.state, "result", None),
                 "request_id": request_id,
                 "status": status,
                 "latency_ms": round(latency, 2),
@@ -127,15 +130,21 @@ def version():
 
 
 @app.post("/predict")
-def predict(request: PredictionRequest):
+def predict(payload: PredictionRequest, request: Request):
     model = app.state.model
 
-    label = str(model.predict([request.text])[0])
+    label = str(model.predict([payload.text])[0])
     confidence = float(
-        model.predict_proba([request.text])[0].max()
+        model.predict_proba([payload.text])[0].max()
     )
 
+    request.state.result = {
+        "label": label,
+        "input_chars": len(payload.text)
+    }
+
     return {
+        "request_id": request.state.request_id,
         "label": label,
         "confidence": round(confidence, 4),
         "model_version": app.state.release["registry_version"]
