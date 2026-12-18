@@ -1,0 +1,14 @@
+
+DAG RUN: manual__2026-12-18T08:34:08.858485+00:00
+STATE: success
+  evaluate: success
+  prepare: success
+  publish: success
+  validate: success
+
+DAG RUN: manual__2026-12-18T08:36:36.652228+00:00
+STATE: failed
+  evaluate: success
+  prepare: success
+  publish: upstream_failed
+  validate: failed

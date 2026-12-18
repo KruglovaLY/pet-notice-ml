@@ -5,3 +5,9 @@ __pycache__/
 .DS_Store
 artifacts/*.joblib
 mlruns/
+
+.airflow/
+.airflow_venv/
+mlflow.db*
+mlartifacts/
+artifacts/

@@ -1,0 +1,212 @@
+{
+  "version": "baseline",
+  "seed": 42,
+  "train_sha256": "3f6806beb63f29201dad2faaee51b59617e7921565b708c53072c9dd32c971c5",
+  "eval_sha256": "10f4bd256c8bab6152ff11b4c77cf87185055d98b51b7bb329152726b028a217",
+  "valid_cases": 18,
+  "accuracy": 0.7222222222222222,
+  "f1_macro": 0.6925925925925925,
+  "labels": [
+    "lost",
+    "found",
+    "other"
+  ],
+  "confusion_matrix": [
+    [
+      5,
+      0,
+      1
+    ],
+    [
+      0,
+      6,
+      0
+    ],
+    [
+      1,
+      3,
+      2
+    ]
+  ],
+  "invalid_cases": 2,
+  "invalid_passed": 2,
+  "errors": [
+    {
+      "id": "E04",
+      "text": "У нас беда: Джек не пришёл домой, обошли весь район.",
+      "expected": "lost",
+      "category": "edge",
+      "predicted": "other"
+    },
+    {
+      "id": "E13",
+      "text": "Щенки ищут любящую семью, отдаём бесплатно.",
+      "expected": "other",
+      "category": "normal",
+      "predicted": "found"
+    },
+    {
+      "id": "E16",
+      "text": "Пропавший вчера пёс уже дома, спасибо всем за помощь!",
+      "expected": "other",
+      "category": "edge",
+      "predicted": "lost"
+    },
+    {
+      "id": "E17",
+      "text": "Продаю шлейку и миски, всё новое.",
+      "expected": "other",
+      "category": "normal",
+      "predicted": "found"
+    },
+    {
+      "id": "E18",
+      "text": "Объявление больше не актуально: найденная собака у владельца.",
+      "expected": "other",
+      "category": "edge",
+      "predicted": "found"
+    }
+  ],
+  "predictions": [
+    {
+      "id": "E01",
+      "text": "Пожалуйста, помогите! Вчера убежала наша такса в районе школы.",
+      "expected": "lost",
+      "category": "normal",
+      "predicted": "lost"
+    },
+    {
+      "id": "E02",
+      "text": "Потеряли белого шпица на даче. Семья очень переживает.",
+      "expected": "lost",
+      "category": "normal",
+      "predicted": "lost"
+    },
+    {
+      "id": "E03",
+      "text": "Сорвался с карабина и исчез. Это наш пёс, очень просим помощи.",
+      "expected": "lost",
+      "category": "normal",
+      "predicted": "lost"
+    },
+    {
+      "id": "E04",
+      "text": "У нас беда: Джек не пришёл домой, обошли весь район.",
+      "expected": "lost",
+      "category": "edge",
+      "predicted": "other"
+    },
+    {
+      "id": "E05",
+      "text": "ПРОПАЛА СОБАКА!!! Серый ошейник, откликается на Тошу.",
+      "expected": "lost",
+      "category": "normal",
+      "predicted": "lost"
+    },
+    {
+      "id": "E06",
+      "text": "Кто-нибудь видел нашего рыжего? Не можем найти с утра.",
+      "expected": "lost",
+      "category": "edge",
+      "predicted": "lost"
+    },
+    {
+      "id": "E07",
+      "text": "Нашла возле подъезда маленькую собачку. Кто хозяин?",
+      "expected": "found",
+      "category": "normal",
+      "predicted": "found"
+    },
+    {
+      "id": "E08",
+      "text": "Подобрали на трассе чёрного кобеля, он сейчас у нас.",
+      "expected": "found",
+      "category": "normal",
+      "predicted": "found"
+    },
+    {
+      "id": "E09",
+      "text": "Кто потерял мопса? Сидит у входа в аптеку, одного не оставляем.",
+      "expected": "found",
+      "category": "edge",
+      "predicted": "found"
+    },
+    {
+      "id": "E10",
+      "text": "Найдена рыжая собака с медальоном. Ищем владельцев.",
+      "expected": "found",
+      "category": "normal",
+      "predicted": "found"
+    },
+    {
+      "id": "E11",
+      "text": "В подъезд забежал чужой пёс. Чей красавец?",
+      "expected": "found",
+      "category": "normal",
+      "predicted": "found"
+    },
+    {
+      "id": "E12",
+      "text": "Видела бегущую овчарку без человека возле остановки, вдруг кто ищет.",
+      "expected": "found",
+      "category": "edge",
+      "predicted": "found"
+    },
+    {
+      "id": "E13",
+      "text": "Щенки ищут любящую семью, отдаём бесплатно.",
+      "expected": "other",
+      "category": "normal",
+      "predicted": "found"
+    },
+    {
+      "id": "E14",
+      "text": "Посоветуйте хорошего грумера для пуделя.",
+      "expected": "other",
+      "category": "normal",
+      "predicted": "other"
+    },
+    {
+      "id": "E15",
+      "text": "Приюту срочно нужны корм и тёплые одеяла.",
+      "expected": "other",
+      "category": "normal",
+      "predicted": "other"
+    },
+    {
+      "id": "E16",
+      "text": "Пропавший вчера пёс уже дома, спасибо всем за помощь!",
+      "expected": "other",
+      "category": "edge",
+      "predicted": "lost"
+    },
+    {
+      "id": "E17",
+      "text": "Продаю шлейку и миски, всё новое.",
+      "expected": "other",
+      "category": "normal",
+      "predicted": "found"
+    },
+    {
+      "id": "E18",
+      "text": "Объявление больше не актуально: найденная собака у владельца.",
+      "expected": "other",
+      "category": "edge",
+      "predicted": "found"
+    },
+    {
+      "id": "E19",
+      "text": "   ",
+      "expected": "invalid",
+      "category": "invalid",
+      "predicted": "invalid"
+    },
+    {
+      "id": "E20",
+      "text": null,
+      "expected": "invalid",
+      "category": "invalid",
+      "predicted": "invalid"
+    }
+  ]
+}

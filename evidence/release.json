@@ -1,0 +1,9 @@
+{
+  "model_name": "pet-notice-classifier",
+  "registry_version": "4",
+  "run_id": "e1ad13ad842848b0ab5c2738b37fd9ad",
+  "accuracy": 0.7777777777777778,
+  "f1_macro": 0.7634920634920634,
+  "model_path": "artifacts/releases/v4/model.joblib",
+  "model_sha256": "3ce0d23068d3adc5d1632be411fd3131127ee875e2fab263c7545c0dbec5ac0b"
+}
