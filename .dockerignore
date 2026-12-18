@@ -1,0 +1,9 @@
+**
+!requirements-service.txt
+!service/
+!service/**
+!artifacts/
+!artifacts/release.json
+!artifacts/releases/
+!artifacts/releases/**
+**/__pycache__/

@@ -1,0 +1,10 @@
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+fastapi==0.168.1
+uvicorn==0.57.0
+pydantic==2.14.4
+starlette==1.10.0
+anyio==4.16.0

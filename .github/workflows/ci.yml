@@ -1,0 +1,63 @@
+name: Pet Notice ML CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements-service.txt
+          python -m pip install -r requirements-test.txt
+
+      - name: Prepare and evaluate
+        run: |
+          python -m pipeline.prepare
+          python -m pipeline.evaluate
+
+      - name: Quality gate
+        run: |
+          python -m pipeline.validate --version candidate
+          if python -m pipeline.validate --version baseline; then
+            echo "ERROR: Baseline should be blocked"
+            exit 1
+          fi
+
+      - name: Automated tests
+        run: python -m pytest -v
+
+      - name: Build test release
+        run: python -m pipeline.ci_release
+
+      - name: Build Docker image
+        run: docker build -t pet-notice-ml:ci .
+
+      - name: Docker smoke test
+        run: |
+          docker run -d --name api-ci -p 127.0.0.1:8000:8000 pet-notice-ml:ci
+          trap 'docker rm -f api-ci' EXIT
+
+          curl --fail --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/health
+
+          curl --fail -X POST \
+            http://127.0.0.1:8000/predict \
+            -H 'Content-Type: application/json' \
+            -d '{"text":"Пропала собака, помогите найти"}' \
+            > prediction.json
+
+          python -c "import json; d=json.load(open('prediction.json')); assert d['label']=='lost'; assert d['model_version']=='ci-test'"
